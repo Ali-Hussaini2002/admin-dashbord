@@ -1,0 +1,51 @@
+.login-container {
+  width: 350px;
+  height: 320px;
+  background-color: #fff;
+  margin: auto;
+  margin-top: 150px;
+  box-shadow: 0 0 4px 0 rgba(0, 0, 0, 0.7);
+  border-radius: 10px;
+}
+
+.input-group {
+  margin-bottom: 10px;
+  padding: 12px;
+}
+.input-group label {
+  font-size: 15px;
+  color: #b5b2b2;
+  /* display: block; */
+  width: 100%;
+}
+.input-group input {
+  padding: 15px;
+  border: none;
+  width: 100%;
+  border: 1px solid;
+  border-radius: 5px;
+}
+.submit-btn {
+  width: 320px;
+  display: block;
+  font-size: 16px;
+  margin: 0 auto;
+  color: #fff;
+  background-color: #007bff;
+  padding: 12px;
+  border-radius: 10px;
+}
+.submit-btn:hover {
+  cursor: pointer;
+}
+
+.register-link {
+  width: 350px;
+  margin: 14px auto;
+  text-align: center;
+  font-size: 20px;
+}
+
+.register-link a {
+  color: #007bff;
+}
