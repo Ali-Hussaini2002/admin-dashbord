@@ -1,13 +1,74 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=\, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport"
+      content="width=device-width,initial-scale=1.0"
+    />
     <title>Profile Panel</title>
-    <link rel="stylesheet" href="style/global.css">
-</head>
-<body>
-    <h1>Welcome to profil panel</h1>
-    
-</body>
+    <link rel="stylesheet" href="style/global.css" />
+    <link rel="stylesheet" href="/style/profile.css" />
+  </head>
+  <body>
+    <!-- Profile Container -->
+    <div class="profile-container">
+      <div class="profile-header">
+        <h2>Welcome <span id="user-id"></span></h2>
+      </div>
+      <div class="profile-details">
+        <div class="user-info">
+          <p><strong>FirstName:</strong><span id="first-name"></span></p>
+          <p><strong>LastName:</strong><span id="last-name"></span></p>
+          <p><strong>Email:</strong><span id="email"></span></p>
+          <p><strong>Age:</strong><span id="age"></span></p>
+          <p><strong>Gender:</strong><span id="gender"></span></p>
+        </div>
+        <div class="action-buttons">
+          <button id="logout-btn">Logout</button>
+          <button id="change-password-btn">Change Password</button>
+        </div>
+      </div>
+    </div>
+    <!-- modal for change password -->
+    <div class="modal" id="change-password-modal">
+      <div class="modal-content">
+        <span class="close-btn">&times;</span>
+        <h3>Change Password</h3>
+
+        <form id="change-password-form">
+          <div class="input-group">
+            <label for="current-password">Current password</label><br />
+            <input
+              type="password"
+              id="current-password"
+              placeholder="Enter your current password"
+              required
+            />
+          </div>
+          <div class="input-group">
+            <label for="new-password">New password</label><br />
+            <input
+              type="password"
+              id="new-password"
+              placeholder="Enter your New password"
+              required
+            />
+          </div>
+          <div class="input-group">
+            <label for="confirm-password">Confirm password</label><br />
+            <input
+              type="password"
+              id="confirm-password"
+              placeholder="Confirm your New password"
+              required
+            />
+          </div>
+          <button class="change-password-btn" type="submit">
+            Change Password</button
+          ><br />
+        </form>
+      </div>
+    </div>
+    <script src="./js/profile.js"></script>
+  </body>
 </html>
