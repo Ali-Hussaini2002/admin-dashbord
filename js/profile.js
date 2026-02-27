@@ -4,7 +4,7 @@ window.addEventListener("load", () => {
   //If the user is logged in, redirect to the profile panel
   if (!user) {
     return (window.location.href = "/login.html");
-  }
+}
 
   const userid = document.getElementById("user-id");
   const firstname = document.getElementById("first-name");

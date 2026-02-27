@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register form</title>
+    <link rel="stylesheet" href="style/global.css" />
+    <link rel="stylesheet" href="style/register.css" />
+  </head>
+  <body>
+    <div class="register-container">
+      <h2>Create An Acount</h2>
+      <form id="register-form">
+        <div class="input-group">
+          <label for="first-name">First Name</label>
+          <input
+            type="text"
+            id="first-name"
+            placeholder="Enter your First Name"
+            required
+          />
+        </div>
+        <div class="input-group">
+          <label for="last-name">Last Name</label>
+          <input
+            type="text"
+            id="last-name"
+            placeholder="Enter your Last Name"
+            required
+          />
+        </div>
+        <div class="input-group">
+          <label for="age">Age</label>
+          <input type="number" id="age" placeholder="Enter your Age" required />
+        </div>
+        <div class="input-group">
+          <label for="email">Email</label>
+          <input
+            type="email"
+            id="email"
+            placeholder="Enter your Email"
+            required
+          />
+        </div>
+        <div class="input-group">
+          <label for="password">Password</label>
+          <input
+            type="password"
+            id="password"
+            placeholder="Enter your Password"
+            required
+          />
+        </div>
+        <div class="input-group">
+          <label for="gender">Gender</label>
+          <select id="gender">
+            <option value="male">Male</option>
+            <option value="female">female</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <button type="submit" class="register-btn">Register</button>
+        <div class="login-link">
+          <p>Already Registered ? <a href="login.html">Login</a></p>
+        </div>
+      </form>
+    </div>
+
+    <script src="/js/register.js"></script>
+  </body>
+</html>

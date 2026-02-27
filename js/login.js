@@ -30,9 +30,10 @@ loginForm.addEventListener("submit", async (e) => {
     alert("Server Error, Try again Later...");
   }
 });
-
+// checking the status of user
 window.addEventListener('load',()=>{
   const user = localStorage.getItem('user')
+  //if user is logged in go to profile
   if(user){
     window.location.href = "/profile.html"
   }
