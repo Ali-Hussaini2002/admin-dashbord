@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Panel</title>
+    <link rel="stylesheet" href="style/global.css" />
+    <link rel="stylesheet" href="/style/admin.css" />
+    <!-- Link for fontawesome cdn -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    />
+  </head>
+  <body>
+    <!-- container for showing admin panel  -->
+    <div class="admin-container">
+      <div class="admin-header">
+        <h2>Admin Panel</h2>
+        <button id="logout-btn" class="logout-btn">Logout</button>
+      </div>
+
+      <h3>User List</h3>
+      <table id="user-list">
+        <thead>
+          <tr>
+            <th>FirstName</th>
+            <th>LastName</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- list of user will shown here -->
+        </tbody>
+      </table>
+    </div>
+
+    <!-- modal for edit user by admin -->
+    <div class="edit-modal" id="edit-modal">
+      <div class="modal-content">
+        <span id="close-btn">&times;</span>
+        <h3>Edit User</h3>
+
+        <form id="edit-form">
+          <div class="input-group">
+            <label for="edit-first-name">FirstName</label>
+            <input
+              type="text"
+              id="edit-first-name"
+              placeholder="Enter your First Name"
+              required
+            />
+          </div>
+          <div class="input-group">
+            <label for="edit-last-name">LastName</label>
+            <input
+              type="text"
+              id="edit-last-name"
+              placeholder="Enter your Last Name"
+              required
+            />
+          </div>
+          <div class="input-group">
+            <label for="edit-age">Age</label>
+            <input
+              type="number"
+              id="edit-age"
+              placeholder="Enter your Age "
+              required
+            />
+          </div>
+          <div class="input-group">
+            <label for="edit-email">Email</label>
+            <input
+              type="email"
+              id="edit-email"
+              placeholder="Enter your New Email"
+              required
+            />
+          </div>
+          <div class="input-group">
+            <label for="edit-Password">Password</label>
+            <input
+              type="password"
+              id="edit-password"
+              placeholder="Enter your New  password"
+              required
+            />
+            <div class="input-group">
+              <label for="edit-role">Role</label>
+              <select id="edit-role" class="edit-role" required>
+                <option value="user">User</option>
+                <option value="admin">Admin</option>
+              </select>
+              <button type="submit" id="edit-user-btn">Save changes</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="./js/admin.js"></script>
+  </body>
+</html>

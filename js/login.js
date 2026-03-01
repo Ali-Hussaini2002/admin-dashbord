@@ -15,10 +15,15 @@ loginForm.addEventListener("submit", async (e) => {
       const user = users[0];
       //checking password
       if (user.password == passwordInput) {
-        // alert("Successfully login");
         // store the user in local storage
         localStorage.setItem("user", JSON.stringify(user));
-        window.location.href = "/profile.html";
+        //checking the role of users
+        if (user.role == "admin") {
+          // if the person logged in is admin
+          window.location.href = "/admin.html";
+        } else {
+          window.location.href = "/profile.html";
+        }
       } else {
         alert("email or password is not valid");
       }
@@ -31,10 +36,15 @@ loginForm.addEventListener("submit", async (e) => {
   }
 });
 // checking the status of user
-window.addEventListener('load',()=>{
-  const user = localStorage.getItem('user')
-  //if user is logged in go to profile
-  if(user){
-    window.location.href = "/profile.html"
+window.addEventListener("load", () => {
+  const user = JSON.parse(localStorage.getItem("user"));
+  // if no one logged in
+  if (!user) return;
+  // if the one who logged in is admin
+  if (user.role == "admin") {
+    return window.location.href = "/admin.html";
   }
-})
+  if (user.role == "user") {
+    return window.location.href = "/profile.html";
+  }
+});
