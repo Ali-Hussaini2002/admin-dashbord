@@ -1,11 +1,10 @@
 window.addEventListener("load", () => {
-  // get the user info from localstorage
-  const user = JSON.parse(localStorage.getItem("user"));
-  //If the user is logged in, redirect to the profile panel
+  const user = JSON.parse(localStorage.getItem("user")); // get the user info from localstorage
+  //If there is no user redirect to login page 
   if (!user) {
     return (window.location.href = "/login.html");
-}
-
+  }
+ //varibles for properties of user obj
   const userid = document.getElementById("user-id");
   const firstname = document.getElementById("first-name");
   const lastname = document.getElementById("last-name");
@@ -21,9 +20,8 @@ window.addEventListener("load", () => {
   email.textContent = user.email;
 });
 
-// implemention of logout feature
+// implemention of logout feature of user
 const logoutBtn = document.getElementById("logout-btn");
-
 logoutBtn.addEventListener("click", () => {
   localStorage.removeItem("user");
   window.location.href = "/login.html";
@@ -59,7 +57,7 @@ changePasswordForm.addEventListener("submit", async (e) => {
   //checking the entered password and password in db
   if (currentPassword !== user.password) {
     return alert("the current password is incorrect");
-  }//new and confirm password checking
+  } //new and confirm password checking
   if (newPassword !== confirmPassword) {
     return alert("the new password does not match");
   }
@@ -73,13 +71,14 @@ changePasswordForm.addEventListener("submit", async (e) => {
         "Content-type": "application/json",
       },
     });
-    if(response.ok == true){
-        alert('password change sucessfully')
-        changePasswordModal.style.display = 'none'
-        localStorage.setItem('user',user)
-    }else{
-        alert('faild to change password')
+    if (response.ok == true) {
+      alert("password change sucessfully");
+      changePasswordModal.style.display = "none";
+      localStorage.setItem("user", user);//update the local storage
+    } else {
+      alert("faild to change password");
     }
-    
-  } catch (error) {}
+  } catch (error) {
+    alert('An error occured with changing password please try again...')
+  }
 });

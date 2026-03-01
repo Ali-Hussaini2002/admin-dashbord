@@ -40,9 +40,8 @@
   margin-left: 50px;
   font-size: 17px;
 }
-
+/* modal for changing password */
 .modal {
-  
   display: none;  /* as default the modal is hidden */
   position: fixed;
   z-index: 1;

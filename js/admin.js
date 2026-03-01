@@ -2,26 +2,26 @@ const tableBody = document.querySelector("tbody");
 // checking the staus and role of user
 window.addEventListener("load", async () => {
   const user = JSON.parse(localStorage.getItem("user"));
-  //user status
+  //user status or there is no user
   if (!user) {
     return (window.location.href = "/login.html");
   }
-  // if role of user is not admin
+  // if role of user is not admin redirect to profile panel
   if (user.role != "admin") {
     return (window.location.href = "/profile.html");
   }
-  // getting the users info for showing in table
+  // getting the users info 
   const users = await getUsers();
-  //
+  //showing data in table
   renderUser(users);
 });
-// delete the user with clicking logout button
+// delete the user with clicking logout button by admin
 const logoutBtn = document.getElementById("logout-btn");
 logoutBtn.addEventListener("click", () => {
   localStorage.removeItem("user");
   window.location.href = "/login.html";
 });
-//delete the every single user by clicking the Delete button
+//delete the every single user by clicking the Delete button by admin
 async function deleteUserByID(userId) {
   const res = await fetch(`http://localhost:3000/users/${userId} `, {
     method: "DELETE",
@@ -34,7 +34,6 @@ async function deleteUserByID(userId) {
       if (res.ok == true) {
         const users = await getUsers();
         renderUser(users);
-
         alert("User Deleted sucessfully");
       } else {
         alert("Faild to delete user");
@@ -44,9 +43,9 @@ async function deleteUserByID(userId) {
     }
   }
 }
-//function for editting the users
+//function for editting the users by admin
 async function editUserByID(userId) {
-  editModal.style.display = "block";
+  editModal.style.display = "block";//showing modal for editting
   const response = await fetch(`http://localhost:3000/users/${userId}`);
   const user = await response.json();
   // putting the values from db in inputs of modal
@@ -58,7 +57,6 @@ async function editUserByID(userId) {
   document.getElementById("edit-role").value = user.role;
   // edit the user and make a new obj and send a request for server for editting the new info
   const editUserBtn = document.getElementById("edit-user-btn");
-
   editUserBtn.onclick = async function (e) { //why onclik ? for not repeating  listener
     e.preventDefault();
     //making new obj from new values in modal inputs
@@ -83,7 +81,6 @@ async function editUserByID(userId) {
       if (res.ok == true) {
         alert("User Edited Sucessfully");
         editModal.style.display = "none";
-        
         const updatedUser = await getUsers();//update the user and table after edit
         renderUser(updatedUser);
       } else {
@@ -132,4 +129,11 @@ const closeEditBtn = document.getElementById("close-btn");
 const editModal = document.getElementById("edit-modal");
 closeEditBtn.addEventListener("click", () => {
   editModal.style.display = "none";
+});
+
+// by clicking outside of modal the modal will hidden
+window.addEventListener("click", (event) => {
+  if (event.target == changePasswordModal) {
+    changePasswordModal.style.display = "none";
+  }
 });

@@ -10,24 +10,20 @@ loginForm.addEventListener("submit", async (e) => {
     //checking user acording to email
     const res = await fetch(`http://localhost:3000/users?email=${emailInput}`);
     const users = await res.json();
-    // if the user beigng
-    if (users.length > 0) {
+
+    if (users.length > 0) {  // if the users Array in db is empty
       const user = users[0];
       //checking password
       if (user.password == passwordInput) {
-        // store the user in local storage
-        localStorage.setItem("user", JSON.stringify(user));
-        //checking the role of users
+        localStorage.setItem("user", JSON.stringify(user));  // store the user in local storage
         if (user.role == "admin") {
-          // if the person logged in is admin
-          window.location.href = "/admin.html";
+          window.location.href = "/admin.html";   // if the person logged in is admin
         } else {
-          window.location.href = "/profile.html";
+          window.location.href = "/profile.html";// if person is user
         }
       } else {
         alert("email or password is not valid");
       }
-      // if there is no user
     } else {
       alert("user not found");
     }
@@ -38,13 +34,13 @@ loginForm.addEventListener("submit", async (e) => {
 // checking the status of user
 window.addEventListener("load", () => {
   const user = JSON.parse(localStorage.getItem("user"));
-  // if no one logged in
-  if (!user) return;
-  // if the one who logged in is admin
+  if (!user) return;  // if no one logged in
+  // if the one who logged in is admin track to admin page
   if (user.role == "admin") {
-    return window.location.href = "/admin.html";
+    return (window.location.href = "/admin.html");
   }
+  // if the one who logged in is user track to profil
   if (user.role == "user") {
-    return window.location.href = "/profile.html";
+    return (window.location.href = "/profile.html");
   }
 });

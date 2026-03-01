@@ -1,7 +1,7 @@
 const registerForm = document.getElementById("register-form");
 //submit listener for register form
 registerForm.addEventListener("submit", async (event) => {
-  event.preventDefault();
+  event.preventDefault();//avoid from default submit
   //getting values from register form
   const firstname = document.getElementById("first-name").value;
   const lastname = document.getElementById("last-name").value;
@@ -9,8 +9,14 @@ registerForm.addEventListener("submit", async (event) => {
   const password = document.getElementById("password").value;
   const gender = document.getElementById("gender").value;
   const email = document.getElementById("email").value;
-  //creating new object
-  const newUser = { firstname, lastname, age, password, gender, email };
+   //creating new object of a user 
+   let newUser = null;
+   const usersCount = await getUserLength();
+  if(usersCount == 0){ // first person in the database is admin
+       newUser = { firstname, lastname, age, password, gender, email,role:"admin" };
+  }else{// others are user
+   newUser = { firstname, lastname, age, password, gender, email, role:'user' };
+  }
   //registration new user in db
   try {
     const response = await fetch("http://localhost:3000/users", {
@@ -37,3 +43,10 @@ window.addEventListener("load", () => {
     window.location.href = "/profile.html";
   }
 });
+ // function for length of user when the user login with first time
+async function getUserLength() {
+  const res = await fetch('http://localhost:3000/users')
+  const users = await res.json();
+  return users.length;
+  
+}
